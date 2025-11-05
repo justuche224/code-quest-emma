@@ -9,12 +9,12 @@ export default function ChallengesPage() {
         <p className="text-gray-300">Test your skills with daily challenges and quizzes</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <DailyChallenge />
+      <div className="grid grid-cols-1 gap-8">
         <div>
           <h2 className="text-xl font-bold mb-4">Programming Quiz</h2>
           <CodeQuest />
         </div>
+        <DailyChallenge />
       </div>
     </div>
   )
