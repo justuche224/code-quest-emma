@@ -1,0 +1,111 @@
+export const questionsData = {
+  title: "JavaScript Fundamentals",
+  description: "Test your knowledge of JavaScript basics with this interactive quiz!",
+  difficulty: "beginner",
+  xpReward: 100,
+  estimatedTime: "15 minutes",
+  questions: [
+    {
+      id: 1,
+      type: "mcq",
+      difficulty: "easy",
+      topic: "Variable Declaration",
+      question: "What will be logged to the console?",
+      code: "let x = 5;\nx = x + 10;\nconsole.log(x);",
+      options: ["5", "10", "15", "undefined"],
+      correctAnswer: "15",
+      explanation: 'We start by setting `x = 5`. Then `x = x + 10` increases it to   "15',
+      explanation: "We start by setting `x = 5`. Then `x = x + 10` increases it to 15, so `console.log(x)` prints 15.",
+    },
+    {
+      id: 2,
+      type: "fill-in-the-blank",
+      difficulty: "medium",
+      topic: "Arrow Functions",
+      code: "const add = (a, b) => ___;",
+      correctAnswer: "a + b",
+      explanation:
+        "In an arrow function without braces, the expression after `=>` is implicitly returned. Here we want to return the sum of `a` and `b`, so the blank is `a + b`.",
+    },
+    {
+      id: 3,
+      type: "mcq",
+      difficulty: "medium",
+      topic: "Array Methods",
+      question: "What's the value of `evens` after this runs?",
+      code: "const nums = [1, 2, 3, 4];\nconst evens = nums.filter(n => n % 2 === 0);\nconsole.log(evens);",
+      options: ["[1, 2]", "[2, 4]", "[1, 3]", "[4]"],
+      correctAnswer: "[2, 4]",
+      explanation:
+        "`filter` keeps only those elements for which the callback returns true. Here `n % 2 === 0` is true for 2 and 4, so `evens` becomes `[2, 4]`.",
+    },
+    {
+      id: 4,
+      type: "mcq",
+      difficulty: "hard",
+      topic: "Closures",
+      question: "What will be logged to the console?",
+      code: "function createCounter() {\n  let count = 0;\n  return function() {\n    count++;\n    return count;\n  };\n}\n\nconst counter = createCounter();\nconsole.log(counter());\nconsole.log(counter());\nconsole.log(counter());",
+      options: ["0, 0, 0", "1, 1, 1", "1, 2, 3", "undefined, undefined, undefined"],
+      correctAnswer: "1, 2, 3",
+      explanation:
+        "This is a closure example. The inner function maintains access to the `count` variable even after `createCounter` has finished executing. Each time we call `counter()`, it increments and returns the same `count` variable, resulting in 1, 2, and 3.",
+    },
+    {
+      id: 5,
+      type: "fill-in-the-blank",
+      difficulty: "medium",
+      topic: "Object Methods",
+      code: "const person = {\n  name: 'Alice',\n  greet() {\n    return `Hello, my name is ${___}`;\n  }\n};",
+      correctAnswer: "this.name",
+      explanation:
+        "Inside an object method, `this` refers to the object itself. To access the name property, we use `this.name`.",
+    },
+    {
+      id: 6,
+      type: "mcq",
+      difficulty: "hard",
+      topic: "Promises",
+      question: "What will be logged to the console?",
+      code: "Promise.resolve(1)\n  .then(x => x + 1)\n  .then(x => { throw new Error('Error!') })\n  .then(x => console.log('Then:', x))\n  .catch(err => console.log('Catch:', err.message));",
+      options: ["Then: 2", "Catch: Error!", "Then: undefined", "Nothing will be logged"],
+      correctAnswer: "Catch: Error!",
+      explanation:
+        "The promise chain resolves with 1, then adds 1 to get 2. In the next `then`, an error is thrown. This causes the chain to skip all subsequent `then` handlers and jump to the `catch` handler, which logs 'Catch: Error!'.",
+    },
+  ],
+  badges: [
+    {
+      id: "js_beginner",
+      name: "JavaScript Rookie",
+      description: "Complete your first JavaScript quiz",
+      icon: "🎓",
+    },
+    {
+      id: "perfect_score",
+      name: "Perfect Score",
+      description: "Answer all questions correctly on your first try",
+      icon: "🏆",
+    },
+    {
+      id: "speed_demon",
+      name: "Speed Demon",
+      description: "Complete the quiz in under 5 minutes",
+      icon: "⚡",
+    },
+  ],
+  achievements: [
+    {
+      id: "streak_5",
+      name: "On Fire",
+      description: "Get a streak of 5 correct answers",
+      reward: "25 XP",
+    },
+    {
+      id: "level_5",
+      name: "Code Apprentice",
+      description: "Reach level 5",
+      reward: "Unlock advanced quizzes",
+    },
+  ],
+}
